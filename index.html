@@ -1,68 +1,44 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal website of Kongrui Wang, undergraduate student in the Department of Automation at Tsinghua University.">
   <title>Kongrui Wang</title>
   <style>
     :root {
       color-scheme: light;
+      --bg: #f5f7f8;
+      --surface: #ffffff;
+      --surface-strong: #eef4f2;
       --text: #1f2933;
-      --muted: #5f6b7a;
-      --line: #d8dee8;
-      --accent: #0f5f8c;
-      --accent-soft: #e7f2f8;
-      --bg: #f7f9fb;
-      --panel: #ffffff;
+      --muted: #5c6875;
+      --line: #d8e0e6;
+      --teal: #146b63;
+      --teal-dark: #0d4641;
+      --coral: #b35b47;
+      --gold: #c99531;
+      --shadow: 0 18px 45px rgba(31, 41, 51, 0.08);
     }
 
     * {
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
       line-height: 1.65;
       color: var(--text);
       background: var(--bg);
     }
 
-    main {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 56px 24px 72px;
-    }
-
-    header {
-      padding-bottom: 28px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    h1 {
-      margin: 0 0 8px;
-      font-size: 42px;
-      line-height: 1.15;
-      letter-spacing: 0;
-    }
-
-    .subtitle {
-      margin: 0;
-      color: var(--muted);
-      font-size: 18px;
-    }
-
-    .contact {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 18px;
-      margin-top: 18px;
-      color: var(--muted);
-      font-size: 15px;
-    }
-
     a {
-      color: var(--accent);
+      color: var(--teal);
       text-decoration: none;
     }
 
@@ -70,98 +46,403 @@
       text-decoration: underline;
     }
 
-    section {
-      margin-top: 34px;
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 10px 0 22px;
+    }
+
+    .brand {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--teal-dark);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 18px;
+      font-size: 14px;
+    }
+
+    nav a {
+      color: var(--muted);
+    }
+
+    nav a:hover {
+      color: var(--teal-dark);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 42px;
+      align-items: center;
+      min-height: 520px;
+      padding: 58px 0 46px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 18px;
+      color: var(--coral);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: var(--coral);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 52px;
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .hero-subtitle {
+      margin: 14px 0 0;
+      color: var(--teal-dark);
+      font-size: 20px;
+      font-weight: 650;
+    }
+
+    .intro {
+      max-width: 700px;
+      margin: 24px 0 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 10px 16px;
+      border: 1px solid var(--teal);
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .button.primary {
+      color: #ffffff;
+      background: var(--teal);
+    }
+
+    .button.secondary {
+      color: var(--teal-dark);
+      background: transparent;
+    }
+
+    .portrait-panel {
+      padding: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .portrait {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .portrait-caption {
+      margin: 12px 2px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .section {
+      margin-top: 46px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 18px;
     }
 
     h2 {
-      margin: 0 0 14px;
-      font-size: 22px;
-      line-height: 1.25;
-    }
-
-    p {
-      margin: 0 0 12px;
-    }
-
-    ul {
       margin: 0;
-      padding-left: 20px;
+      font-size: 26px;
+      line-height: 1.25;
+      letter-spacing: 0;
     }
 
-    li + li {
-      margin-top: 6px;
+    .section-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
     }
 
-    .grid {
+    .research-list {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
-    }
-
-    .item {
-      padding: 16px;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-    }
-
-    .item strong {
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    .taglist {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+      margin: 0;
       padding: 0;
       list-style: none;
     }
 
-    .taglist li {
+    .research-list li {
+      min-height: 92px;
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--teal);
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .entry,
+    .panel {
+      padding: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .entry-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 6px;
+    }
+
+    h3 {
       margin: 0;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: #17465e;
+      font-size: 18px;
+      line-height: 1.35;
+      letter-spacing: 0;
+    }
+
+    .date {
+      flex: 0 0 auto;
+      color: var(--coral);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .entry p,
+    .panel p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .details {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .details li + li {
+      margin-top: 5px;
+    }
+
+    .honors {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .honors li {
+      padding: 12px 14px;
+      background: var(--surface);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      box-shadow: inset 0 0 0 1px var(--line);
+    }
+
+    .skill-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .skill-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .contact-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .contact-item {
+      padding: 14px;
+      background: var(--surface-strong);
+      border-radius: 8px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .contact-item strong {
+      display: block;
+      color: var(--text);
       font-size: 14px;
     }
 
     footer {
-      margin-top: 48px;
+      margin-top: 54px;
       padding-top: 20px;
       border-top: 1px solid var(--line);
       color: var(--muted);
       font-size: 14px;
     }
+
+    @media (max-width: 860px) {
+      .page {
+        padding: 20px 18px 48px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      nav {
+        justify-content: flex-start;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding: 38px 0;
+      }
+
+      .portrait-panel {
+        max-width: 360px;
+      }
+
+      h1 {
+        font-size: 40px;
+      }
+
+      .research-list,
+      .content-grid,
+      .skill-columns,
+      .contact-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .entry-title {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 3px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      h1 {
+        font-size: 34px;
+      }
+
+      .hero-subtitle {
+        font-size: 18px;
+      }
+
+      .button {
+        width: 100%;
+      }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <header>
-      <h1>Kongrui Wang</h1>
-      <p class="subtitle">Undergraduate Student, Department of Automation, Tsinghua University</p>
-      <div class="contact">
-        <span>Tsinghua University, Haidian District, Beijing</span>
-        <a href="mailto:wkr25@mails.tsinghua.edu.cn">wkr25@mails.tsinghua.edu.cn</a>
-        <a href="https://github.com/wkr25">GitHub: wkr25</a>
-      </div>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand" href="#">Kongrui Wang</a>
+      <nav aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#education">Education</a>
+        <a href="#honors">Honors</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </header>
 
-    <section>
-      <h2>About</h2>
-      <p>
-        I am an undergraduate student in the Department of Automation at Tsinghua University.
-        I hope to engage with frontier technologies and devote myself to scientific research.
-        I am also passionate about humanities and social sciences, with a strong desire to
-        understand society and serve society.
-      </p>
+    <section class="hero" id="about">
+      <div>
+        <p class="eyebrow">Tsinghua University</p>
+        <h1>Kongrui Wang</h1>
+        <p class="hero-subtitle">Undergraduate Student, Department of Automation</p>
+        <p class="intro">
+          I am an undergraduate student in the Department of Automation at Tsinghua University.
+          I hope to engage with frontier technologies and devote myself to scientific research.
+          I am also passionate about humanities and social sciences, with a strong desire to
+          understand society and serve society.
+        </p>
+        <div class="actions" aria-label="Contact links">
+          <a class="button primary" href="mailto:wkr25@mails.tsinghua.edu.cn">Email Me</a>
+          <a class="button secondary" href="https://github.com/wkr25">GitHub</a>
+        </div>
+      </div>
+      <aside class="portrait-panel" aria-label="Profile photo">
+        <img class="portrait" src="photo.jpg" alt="Portrait of Kongrui Wang">
+        <p class="portrait-caption">Department of Automation, Tsinghua University</p>
+      </aside>
     </section>
 
-    <section>
-      <h2>Research Interests</h2>
-      <ul class="taglist">
+    <section class="section" id="research">
+      <div class="section-header">
+        <h2>Research Interests</h2>
+        <p class="section-note">Current areas I want to explore.</p>
+      </div>
+      <ul class="research-list">
         <li>Computer Vision</li>
         <li>World Model</li>
         <li>Embodied AI</li>
@@ -169,37 +450,121 @@
       </ul>
     </section>
 
-    <section>
-      <h2>Education</h2>
-      <div class="grid">
-        <div class="item">
-          <strong>Tsinghua University</strong>
-          <p>Department of Automation, Undergraduate Student</p>
-          <p>Aug. 2025 - Jul. 2029</p>
-          <p>Tong Class</p>
-        </div>
-        <div class="item">
-          <strong>Shenzhen Middle School</strong>
-          <p>Secondary Education</p>
-          <p>Sept. 2019 - Jun. 2025</p>
-        </div>
-        <div class="item">
-          <strong>Liyuan Primary School</strong>
-          <p>Primary Education</p>
-          <p>Sept. 2013 - Jun. 2019</p>
-        </div>
+    <section class="section" id="education">
+      <div class="section-header">
+        <h2>Education</h2>
+      </div>
+      <div class="timeline">
+        <article class="entry">
+          <div class="entry-title">
+            <h3>Tsinghua University</h3>
+            <span class="date">Aug. 2025 - Jul. 2029</span>
+          </div>
+          <p>Undergraduate student, Department of Automation</p>
+          <ul class="details">
+            <li>Member of Tong Class</li>
+            <li>Deputy Class Monitor and Youth League Branch Secretary</li>
+            <li>Midfielder, Department of Automation Football Team, No. 19</li>
+          </ul>
+        </article>
+        <article class="entry">
+          <div class="entry-title">
+            <h3>Shenzhen Middle School, Guangdong</h3>
+            <span class="date">Sept. 2019 - Jun. 2025</span>
+          </div>
+          <p>Secondary education</p>
+          <ul class="details">
+            <li>Youth League Branch Secretary</li>
+            <li>Experience in mathematics, chemistry, and informatics competitions</li>
+          </ul>
+        </article>
+        <article class="entry">
+          <div class="entry-title">
+            <h3>Liyuan Primary School, Guangdong</h3>
+            <span class="date">Sept. 2013 - Jun. 2019</span>
+          </div>
+          <p>Primary education</p>
+          <ul class="details">
+            <li>Class Monitor</li>
+            <li>Member of Olympiad mathematics training team</li>
+          </ul>
+        </article>
       </div>
     </section>
 
-    <section>
-      <h2>Skills</h2>
-      <ul>
-        <li>Programming: C/C++, Python</li>
-        <li>AI and machine learning: PyTorch, Computer Vision, Image Generation</li>
-        <li>AI-assisted coding: Codex, Claude Code</li>
-        <li>Languages: Chinese, English, Spanish beginner</li>
-        <li>Other: Football, Public Speaking</li>
-      </ul>
+    <section class="section content-grid" id="honors">
+      <div>
+        <div class="section-header">
+          <h2>Honors and Awards</h2>
+        </div>
+        <ul class="honors">
+          <li>Outstanding Communist Youth League Member, Tsinghua University</li>
+          <li>Special Prize, THUAI9</li>
+          <li>Selected for the "Drinking Water and Remembering the Source, Serving Society" Outstanding Student Development Program</li>
+          <li>Second Prize, Provincial Level, National High School Chemistry Olympiad</li>
+          <li>Second Prize, Provincial Level, National High School Mathematics League</li>
+          <li>First Prize, Provincial Level, CSP-J</li>
+          <li>11th Place Nationally, Hua Luogeng Cup Final</li>
+        </ul>
+      </div>
+
+      <aside class="panel">
+        <h2>Leadership and Activities</h2>
+        <ul class="details">
+          <li>Youth League Branch Secretary at Tsinghua University and Shenzhen Middle School</li>
+          <li>Deputy Class Monitor in Tong Class</li>
+          <li>Midfielder for the Department of Automation Football Team</li>
+          <li>Public speaking</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="section-header">
+        <h2>Skills</h2>
+      </div>
+      <div class="skill-columns">
+        <article class="panel">
+          <h3>Technical</h3>
+          <ul class="skill-list">
+            <li>C/C++</li>
+            <li>Python</li>
+            <li>PyTorch</li>
+            <li>Computer Vision and Image Generation</li>
+            <li>AI-assisted coding with Codex and Claude Code</li>
+          </ul>
+        </article>
+        <article class="panel">
+          <h3>Languages and Interests</h3>
+          <ul class="skill-list">
+            <li>Chinese</li>
+            <li>English</li>
+            <li>Spanish beginner</li>
+            <li>Football</li>
+            <li>Public speaking</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="section-header">
+        <h2>Contact</h2>
+      </div>
+      <div class="contact-strip">
+        <div class="contact-item">
+          <strong>Email</strong>
+          <a href="mailto:wkr25@mails.tsinghua.edu.cn">wkr25@mails.tsinghua.edu.cn</a>
+        </div>
+        <div class="contact-item">
+          <strong>GitHub</strong>
+          <a href="https://github.com/wkr25">github.com/wkr25</a>
+        </div>
+        <div class="contact-item">
+          <strong>Location</strong>
+          Tsinghua University, Haidian District, Beijing
+        </div>
+      </div>
     </section>
 
     <footer>
